@@ -529,6 +529,7 @@ The Lua filters replace these placeholders with formatted content based on your 
 - [CSS to Word](https://dougmanuel.github.io/docstyle/articles/css-to-word.html) — How CSS maps to Word styles
 - [Round-trip workflow](https://dougmanuel.github.io/docstyle/articles/how-to-roundtrip.html) — Word ↔ QMD collaboration
 - [Troubleshooting](https://dougmanuel.github.io/docstyle/articles/troubleshooting.html) — Common issues and solutions
+- [Word knowledge reference](https://github.com/DougManuel/docstyle/blob/main/dev/vnext/knowledge/README.md) — What the project knows about Word and Office Open XML, and how each point is known
 - [API reference](https://dougmanuel.github.io/docstyle/reference/index.html) — R function documentation
 
 ## Requirements
