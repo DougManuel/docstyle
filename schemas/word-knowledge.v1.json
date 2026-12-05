@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougmanuel.github.io/docstyle/schemas/word-knowledge.v1.json",
+  "title": "Docstyle Word knowledge reference, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "applications", "sources", "subjects", "entries"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "applications": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/application" } },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "subjects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/subject" } },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "pattern": "^[0-9]{4}[-][0-9]{2}[-][0-9]{2}$" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "watched"],
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "name": { "$ref": "#/$defs/text" },
+        "watched": { "type": "boolean" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "title", "by", "role", "edition", "url"],
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "title": { "$ref": "#/$defs/text" },
+        "by": { "$ref": "#/$defs/text" },
+        "role": { "enum": ["standard", "vendor", "other"] },
+        "edition": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/url" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "summary"],
+      "properties": {
+        "id": { "$ref": "#/$defs/key" },
+        "title": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "subject", "terms", "statement", "kind", "evidence", "recorded"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*[.][a-z0-9.-]*[a-z0-9]$" },
+        "subject": { "$ref": "#/$defs/key" },
+        "terms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "statement": { "$ref": "#/$defs/text" },
+        "kind": { "enum": ["standard", "application", "tool"] },
+        "operation": { "enum": ["open", "display", "save"] },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+        "open": { "$ref": "#/$defs/text" },
+        "usedBy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what"],
+            "properties": {
+              "what": { "$ref": "#/$defs/text" },
+              "path": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "recorded": { "$ref": "#/$defs/date" },
+        "revised": { "$ref": "#/$defs/date" }
+      }
+    },
+    "evidence": {
+      "oneOf": [
+        { "$ref": "#/$defs/read" },
+        { "$ref": "#/$defs/observed" },
+        { "$ref": "#/$defs/stored" },
+        { "$ref": "#/$defs/storedWithOrigin" },
+        { "$ref": "#/$defs/reported" }
+      ]
+    },
+    "read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "source", "locator", "says"],
+      "properties": {
+        "type": { "const": "read" },
+        "source": { "$ref": "#/$defs/key" },
+        "locator": { "$ref": "#/$defs/text" },
+        "says": { "$ref": "#/$defs/text" },
+        "quote": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/url" }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "application", "version", "date", "input", "result", "outcome", "observer"],
+      "properties": {
+        "type": { "const": "observed" },
+        "application": { "$ref": "#/$defs/key" },
+        "version": { "$ref": "#/$defs/text" },
+        "date": { "$ref": "#/$defs/date" },
+        "input": { "$ref": "#/$defs/text" },
+        "result": { "$ref": "#/$defs/text" },
+        "outcome": { "enum": ["supports", "contradicts"] },
+        "observer": { "enum": ["project", "outside-reader"] }
+      }
+    },
+    "stored": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "artifact", "shows"],
+      "properties": {
+        "type": { "const": "stored" },
+        "artifact": { "$ref": "#/$defs/text" },
+        "shows": { "$ref": "#/$defs/text" }
+      }
+    },
+    "storedWithOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "artifact", "shows", "application", "version", "provenance"],
+      "properties": {
+        "type": { "const": "stored" },
+        "artifact": { "$ref": "#/$defs/text" },
+        "shows": { "$ref": "#/$defs/text" },
+        "application": { "$ref": "#/$defs/key" },
+        "version": { "$ref": "#/$defs/text" },
+        "provenance": { "$ref": "#/$defs/text" }
+      }
+    },
+    "reported": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "date", "says"],
+      "properties": {
+        "type": { "const": "reported" },
+        "url": { "$ref": "#/$defs/url" },
+        "date": { "$ref": "#/$defs/date" },
+        "says": { "$ref": "#/$defs/text" },
+        "doesNotSay": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}
