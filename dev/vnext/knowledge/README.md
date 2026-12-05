@@ -264,7 +264,7 @@ Recorded 2026-12-03.
 
 ### identifiers.scope.document-is-package
 
-ECMA-376 Part 1 defines an Office Open XML document as the whole package.
+ECMA-376 Part 1 says an Office Open XML document is represented as a package.
 
 Kind: standard. Terms: document, package, scope.
 
@@ -275,7 +275,7 @@ Open: No clause applies this definition to an identifier family directly; readin
 
 Relied on by: The identifier census judges uniqueness across all the main document's stories together.
 
-Recorded 2026-12-03.
+Recorded 2026-12-03, revised 2026-12-05.
 
 ## Coverage
 

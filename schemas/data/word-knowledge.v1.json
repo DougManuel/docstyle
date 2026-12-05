@@ -562,7 +562,7 @@
         "package",
         "scope"
       ],
-      "statement": "ECMA-376 Part 1 defines an Office Open XML document as the whole package.",
+      "statement": "ECMA-376 Part 1 says an Office Open XML document is represented as a package.",
       "kind": "standard",
       "evidence": [
         {
@@ -585,7 +585,8 @@
           "what": "The identifier census judges uniqueness across all the main document's stories together."
         }
       ],
-      "recorded": "2026-12-03"
+      "recorded": "2026-12-03",
+      "revised": "2026-12-05"
     }
   ]
 }
